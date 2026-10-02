@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, ChevronDown } from "@/components/icons";
+import { ArrowUpRight } from "@/components/icons";
 import { Countdown } from "@/components/Countdown";
+import { ScrollToSectionButton } from "@/components/ScrollToSectionButton";
 import { SectionHeading } from "@/components/SectionHeading";
 import { getDictionary, localizedPath, type Locale } from "@/lib/i18n";
 import { images } from "@/lib/site-data";
@@ -52,13 +53,7 @@ export function HomePage({ locale }: { locale: Locale }) {
             {copy.heroInvitation}
           </p>
 
-          <Link
-            aria-label={copy.scrollAria}
-            className="focus-ring mt-8 inline-flex h-11 w-11 items-center justify-center text-[var(--sage-dark)] transition-transform duration-300 hover:translate-y-1 sm:mt-9"
-            href="#save-the-date"
-          >
-            <ChevronDown className="h-8 w-8" />
-          </Link>
+          <ScrollToSectionButton ariaLabel={copy.scrollAria} targetId="save-the-date" />
         </div>
       </section>
 
