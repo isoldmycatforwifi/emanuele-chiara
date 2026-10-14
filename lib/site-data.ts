@@ -4,7 +4,7 @@ export const WEDDING_DATE = "2027-05-16T16:00:00+02:00";
 export const images = {
   homeFlowers: "/images/brand/save-the-date-florals.png",
   homeDetail:
-    "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1800&q=85",
+    "public/images/brand/villa-per-matrimoni-eleganti-2.jpg",
   storyHero: "/images/couple/mirror-selfie.jpg",
   storyOne: "/images/couple/city-street.jpg",
   storyOneSecondary: "/images/couple/black-white-portrait.jpg",
