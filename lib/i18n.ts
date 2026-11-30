@@ -2,6 +2,11 @@ export const locales = ["it", "en", "de", "sc"] as const;
 export type Locale = (typeof locales)[number];
 export type TranslatedLocale = Exclude<Locale, "it">;
 
+// English and Sardinian remain fully defined below, but are temporarily disabled.
+export const enabledLocales = ["it", "de"] as const satisfies readonly Locale[];
+export const enabledTranslatedLocales = ["de"] as const satisfies readonly TranslatedLocale[];
+export type EnabledTranslatedLocale = (typeof enabledTranslatedLocales)[number];
+
 export const defaultLocale: Locale = "it";
 
 export const localeNames: Record<Locale, string> = {
@@ -26,6 +31,10 @@ export function isLocale(value: string): value is Locale {
 
 export function isTranslatedLocale(value: string): value is TranslatedLocale {
   return value === "en" || value === "de" || value === "sc";
+}
+
+export function isEnabledTranslatedLocale(value: string): value is EnabledTranslatedLocale {
+  return enabledTranslatedLocales.includes(value as EnabledTranslatedLocale);
 }
 
 export function localizedPath(locale: Locale, path: string): string {
@@ -75,7 +84,7 @@ const baseDictionaries = {
       scrollAria: "Vai al conto alla rovescia",
       saveDate: "Segna la data",
       introduction: "Nella terra dello sposo, a malincuore della sposa, non vediamo l’ora di celebrare questo giorno con le persone che amiamo di più.",
-      detailAlt: "Dettaglio segnaposto di una festa di matrimonio italiana",
+      detailAlt: "Il viale con fontane e giardini di Villa Regina",
       featureEyebrow: "",
       featureTitle: "Il nostro giorno speciale",
       featureBody: "Dalla cerimonia alla festa, scopri tutto ciò che serve per trascorrere questa giornata con noi.",
@@ -305,7 +314,7 @@ const baseDictionaries = {
       scrollAria: "Go to the wedding countdown",
       saveDate: "Save the date",
       introduction: "In the groom’s homeland, somewhat reluctantly for the bride, we cannot wait to celebrate this day with the people we love most.",
-      detailAlt: "Placeholder detail of an Italian wedding celebration",
+      detailAlt: "The fountain-lined avenue and gardens at Villa Regina",
       featureEyebrow: "",
       featureTitle: "Our special day",
       featureBody: "From the ceremony to the celebration, find everything you need to spend this day with us.",
@@ -535,7 +544,7 @@ const baseDictionaries = {
       scrollAria: "Bae a su contu a coa",
       saveDate: "Reserva sa data",
       introduction: "In sa terra de s’isposu, a mala gana de s’isposa, no bìdimus s’ora de festare custu die cun sas persones chi amamus de prus.",
-      detailAlt: "Detàlliu temporàneu de una festa de matrimòniu italiana",
+      detailAlt: "Su viale cun funtanas e giardinos de Villa Regina",
       featureEyebrow: "",
       featureTitle: "Sa die ispetziale nostra",
       featureBody: "Dae sa tzerimònia finas a sa festa, iscoberide totu su chi bos serbit pro passare custa die cun nois.",
@@ -770,7 +779,7 @@ const dictionaries = {
       scrollAria: "Zum Hochzeits-Countdown",
       saveDate: "Termin vormerken",
       introduction: "In der Heimat des Bräutigams, wenn auch etwas widerwillig für die Braut, können wir es kaum erwarten, diesen Tag mit den Menschen zu feiern, die wir am meisten lieben.",
-      detailAlt: "Detail einer italienischen Hochzeitsfeier",
+      detailAlt: "Die Allee mit Springbrunnen und Gärten der Villa Regina",
       featureEyebrow: "",
       featureTitle: "Unser besonderer Tag",
       featureBody: "Von der Trauung bis zur Feier findet ihr hier alles, was ihr für diesen Tag mit uns wissen müsst.",

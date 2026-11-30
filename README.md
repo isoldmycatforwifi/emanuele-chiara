@@ -24,7 +24,7 @@ Italian is the canonical/default version and uses unprefixed URLs:
 
 - `/`, `/faq-rsvp`, `/our-story`, `/wedding`, `/gifts`, `/gallery`
 
-English uses the `/en` prefix, German uses `/de`, and Sardinian uses `/sc`, with the same page paths. The language switcher preserves the visitor's current page.
+German uses the `/de` prefix with the same page paths. English (`/en`) and Sardinian (`/sc`) remain in the codebase but are temporarily disabled and redirect to Italian. The language switcher preserves the visitor's current page.
 
 All translated copy is centralized in `lib/i18n.ts`. Sardinian uses a broadly accessible Limba Sarda Comuna-style register and should receive a final native-speaker review before launch.
 

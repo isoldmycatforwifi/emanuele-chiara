@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { localeNames, locales, localizedPath, stripLocalePrefix, type Locale } from "@/lib/i18n";
+import { enabledLocales, localeNames, localizedPath, stripLocalePrefix, type Locale } from "@/lib/i18n";
 
 type NavigationItem = {
   key: string;
@@ -106,7 +106,7 @@ export function Navbar({ locale, navigation, copy }: NavbarProps) {
               );
             })}
             <div aria-label={copy.languageAria} className="ml-1 flex items-center gap-2 border-l border-[var(--line)] pl-5">
-              {locales.map((option) => (
+              {enabledLocales.map((option) => (
                 <Link
                   aria-current={locale === option ? "true" : undefined}
                   className={`focus-ring font-serif text-[0.68rem] font-normal uppercase tracking-[0.16em] transition-colors ${
@@ -168,7 +168,7 @@ export function Navbar({ locale, navigation, copy }: NavbarProps) {
 
           <div className="mx-6 border-t border-white/20 pt-5 sm:mx-10">
             <div aria-label={copy.languageAria} className="mb-5 flex flex-wrap gap-x-5 gap-y-2">
-              {locales.map((option) => (
+              {enabledLocales.map((option) => (
                 <Link
                   aria-current={locale === option ? "true" : undefined}
                   className={`focus-ring-dark text-xs font-semibold uppercase tracking-[0.17em] ${

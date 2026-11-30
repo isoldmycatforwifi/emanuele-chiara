@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { isTranslatedLocale, type TranslatedLocale } from "@/lib/i18n";
+import { isEnabledTranslatedLocale, type EnabledTranslatedLocale } from "@/lib/i18n";
 
 export type LocalizedPageProps = {
   params: Promise<{ locale: string }>;
@@ -7,8 +7,8 @@ export type LocalizedPageProps = {
 
 export async function getRouteLocale(
   params: LocalizedPageProps["params"],
-): Promise<TranslatedLocale> {
+): Promise<EnabledTranslatedLocale> {
   const { locale } = await params;
-  if (!isTranslatedLocale(locale)) notFound();
+  if (!isEnabledTranslatedLocale(locale)) notFound();
   return locale;
 }

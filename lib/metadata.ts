@@ -32,9 +32,7 @@ export function getPageMetadata(
       canonical,
       languages: {
         it: localizedPath("it", path),
-        en: localizedPath("en", path),
         de: localizedPath("de", path),
-        sc: localizedPath("sc", path),
         "x-default": localizedPath("it", path),
       },
     },

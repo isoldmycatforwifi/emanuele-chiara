@@ -3,8 +3,7 @@ export const WEDDING_DATE = "2027-05-16T16:00:00+02:00";
 // Centralized photography so page components can stay focused on layout.
 export const images = {
   homeFlowers: "/images/brand/save-the-date-florals.png",
-  homeDetail:
-    "public/images/brand/villa-per-matrimoni-eleganti-2.jpg",
+  homeDetail: "/images/brand/villa-per-matrimoni-eleganti-2.jpg",
   storyHero: "/images/couple/mirror-selfie.jpg",
   storyOne: "/images/couple/city-street.jpg",
   storyOneSecondary: "/images/couple/black-white-portrait.jpg",
