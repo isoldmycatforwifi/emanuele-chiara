@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { FaqRsvpPage } from "@/components/pages/FaqRsvpPage";
 import { getDictionary } from "@/lib/i18n";
 import { getRouteLocale, type LocalizedPageProps } from "@/lib/locale-page";
@@ -11,5 +12,6 @@ export async function generateMetadata({ params }: LocalizedPageProps): Promise<
 }
 
 export default async function Page({ params }: LocalizedPageProps) {
-  return <FaqRsvpPage locale={await getRouteLocale(params)} />;
+  const invitationCode = (await cookies()).get("wedding_invitation")?.value;
+  return <FaqRsvpPage invitationCode={invitationCode} locale={await getRouteLocale(params)} />;
 }
