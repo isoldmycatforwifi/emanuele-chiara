@@ -212,6 +212,14 @@ export function RSVPModal({ date, invitationCode, copy }: RSVPModalProps) {
   const existing = invitation?.response;
   const visibleLoadError = loadError ?? (!invitationCode ? copy.missingInvitation : undefined);
 
+  if (!invitationCode) {
+    return (
+      <div className="mx-auto max-w-lg border border-[var(--line)] bg-white/35 px-5 py-5 text-center sm:px-7">
+        <p className="text-sm leading-7 text-[var(--muted)]">{copy.missingInvitation}</p>
+      </div>
+    );
+  }
+
   return (
     <>
       <button className="focus-ring inline-flex min-h-14 items-center justify-center bg-[var(--sage-dark)] px-10 text-xs font-semibold uppercase tracking-[0.22em] text-white transition-colors hover:bg-[var(--charcoal)]" onClick={openModal} ref={triggerRef} type="button">{copy.cta}</button>
