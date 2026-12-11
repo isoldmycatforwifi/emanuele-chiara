@@ -216,7 +216,7 @@ export function RSVPModal({ date, invitationCode, copy }: RSVPModalProps) {
     <>
       <button className="focus-ring inline-flex min-h-14 items-center justify-center bg-[var(--sage-dark)] px-10 text-xs font-semibold uppercase tracking-[0.22em] text-white transition-colors hover:bg-[var(--charcoal)]" onClick={openModal} ref={triggerRef} type="button">{copy.cta}</button>
       {open && typeof document !== "undefined" ? createPortal(
-        <div aria-label={copy.dialogAria} aria-modal="true" className="fixed inset-0 z-[100] flex items-end justify-center overflow-hidden bg-[rgba(31,30,27,0.62)] backdrop-blur-sm sm:items-center sm:p-6" onMouseDown={(event) => { if (event.target === event.currentTarget) closeModal(); }} role="dialog" style={{ animation: "fade-in 200ms ease both" }}>
+        <div aria-label={copy.dialogAria} aria-modal="true" className="fixed inset-0 z-[100] flex items-end justify-center overflow-hidden bg-[rgba(31,30,27,0.62)] backdrop-blur-sm sm:items-center sm:p-6" role="dialog" style={{ animation: "fade-in 200ms ease both" }}>
           <div className="flex h-[100dvh] w-full flex-col overflow-hidden bg-[var(--paper)] sm:h-auto sm:max-h-[calc(100dvh-3rem)] sm:max-w-2xl" style={{ animation: "modal-in 320ms cubic-bezier(0.22,1,0.36,1) both" }}>
             <header className="flex shrink-0 items-start justify-between gap-5 border-b border-[var(--line)] bg-[var(--paper)] px-5 py-5 sm:px-10 sm:py-7">
               <div className="min-w-0"><p className="eyebrow mb-2">{date}</p><h2 className="font-serif text-4xl leading-none tracking-[-0.04em] sm:text-5xl">{copy.title}</h2></div>

@@ -73,7 +73,7 @@ export async function GET(_request: NextRequest, context: RouteContext) {
     const invitation = await findInvitation(code);
     if (!invitation) return apiResponse({ error: "invalid_invitation" }, 404);
 
-    return apiResponse({
+    const response = apiResponse({
       invitation: invitation.invitation,
       language: invitation.language,
       maxGuests: invitation.maxGuests,
@@ -85,6 +85,14 @@ export async function GET(_request: NextRequest, context: RouteContext) {
         message: invitation.message,
       },
     });
+    response.cookies.set("wedding_invitation", code.toUpperCase(), {
+      httpOnly: true,
+      maxAge: 60 * 60 * 24 * 180,
+      path: "/",
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+    });
+    return response;
   } catch (error) {
     console.error("RSVP lookup failed", error instanceof Error ? error.message : "Unknown error");
     return apiResponse({ error: "service_unavailable" }, 503);
